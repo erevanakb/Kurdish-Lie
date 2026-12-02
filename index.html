@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F4EC">
+  <meta name="description" content="کتێبخانەی دیجیتاڵی کوردی؛ کتێب بخوێنەوە و دایبەزێنە.">
+  <title>کتێبخانەی یەریڤانی دیجیتاڵی کوردی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light-mode">
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="بەشەکانی کتێبخانە">
+      <a class="brand" href="#" aria-label="سەرەتا">
+        <img class="brand-logo" src="assets/images/logo.png" alt="لۆگۆی کتێبخانەی یەریڤانی دیجیتاڵی کوردی" width="50" height="50">
+        <span><strong>کتێبخانەی یەریڤانی دیجیتاڵی کوردی</strong><small>زانست · خوێندنەوە · ژیان</small></span>
+      </a>
+      <div class="side-label">بەشەکان</div>
+      <nav class="category-nav" id="category-nav"></nav>
+      <div class="sidebar-bottom">
+        <p>خوێندنەوە، دەرگایەکە بۆ جیهانێکی نوێ.</p>
+        <button class="admin-trigger" id="admin-trigger" type="button">
+          <span aria-hidden="true">⚙</span> سێتینگی ئەدمین
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="کردنەوەی لیستی بەشەکان" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <div class="topbar-title"><span class="eyebrow">بەخێربێیت بۆ</span><strong>کتێبخانەی یەریڤانی دیجیتاڵی کوردی</strong></div>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="گەڕان بەدوای کتێبێک..." aria-label="گەڕان بەدوای کتێبێک">
+          <kbd>⌘ K</kbd>
+        </label>
+        <button class="icon-button motion-button" id="motion-toggle" type="button" aria-label="کوژاندنەوەی جووڵە" aria-pressed="true" title="کوژاندنەوەی جووڵە">
+          <span id="motion-icon" aria-hidden="true">✧</span>
+        </button>
+        <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="گۆڕینی دۆخی ڕووناکی">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+        </button>
+      </header>
+
+      <section class="category-view" id="category-view" aria-labelledby="category-title" hidden>
+        <button class="back-home-button" id="back-home" type="button">← گەڕانەوە بۆ پەڕەی سەرەکی</button>
+        <nav class="category-breadcrumb" aria-label="شوێنی ئێستا">
+          <a href="#" id="home-breadcrumb">سەرەتا</a><span aria-hidden="true">/</span>
+          <a href="#category=all" data-category="all">بەشەکان</a><span aria-hidden="true">/</span>
+          <span id="category-breadcrumb-title" aria-current="page"></span>
+        </nav>
+        <header class="category-heading">
+          <span class="category-heading-icon" id="category-heading-icon" aria-hidden="true">📚</span>
+          <div class="category-heading-copy">
+            <span class="eyebrow">کتێبخانەی دیجیتاڵی کوردی</span>
+            <h1 id="category-title"></h1>
+          </div>
+          <span class="category-count-badge"><strong id="category-book-count">٠</strong> کتێب</span>
+        </header>
+        <div class="category-toolbar" role="search">
+          <label class="category-search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="category-search" type="search" placeholder="گەڕان لەم بەشەدا..." aria-label="گەڕان لەم بەشەدا">
+          </label>
+          <label class="category-sort">
+            <span>ڕیزکردن</span>
+            <select id="category-sort" aria-label="ڕیزکردنی کتێبەکان">
+              <option value="newest">نوێترین</option>
+              <option value="alphabetical">بەپێی ناو ئەلفوبێ</option>
+            </select>
+          </label>
+          <div class="view-toggle" role="group" aria-label="شێوازی بینینی کتێبەکان">
+            <button type="button" class="view-toggle-button active" data-view="grid" aria-label="بینینی تۆڕیی" aria-pressed="true">▦</button>
+            <button type="button" class="view-toggle-button" data-view="list" aria-label="بینینی لیستی" aria-pressed="false">≡</button>
+          </div>
+        </div>
+        <p class="category-result-count" id="category-result-count" aria-live="polite"></p>
+        <div class="book-grid category-book-grid" id="category-book-grid"></div>
+        <div class="empty-state category-empty-state" id="category-empty-state" hidden>
+          <span aria-hidden="true">⌕</span>
+          <h2 id="category-empty-title">هێشتا هیچ کتێبێک لەم بەشەدا نییە</h2>
+          <p id="category-empty-message">کتێبەکان بە زوویی زیاد دەکرێن.</p>
+        </div>
+      </section>
+
+      <section class="welcome-panel" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <span class="welcome-kicker"><span class="status-dot"></span> کتێبخانەکەت، هەمیشە لەگەڵت</span>
+          <h1 id="welcome-title">جیهانێک لە <em>وشەکان</em>دا</h1>
+          <p>لە نێو کتێبەکاندا بگەڕێ، زانیاری نوێ بدۆزەوە و هەنگاوێک نزیکتر ببەوە لە خەونەکانت.</p>
+          <p class="welcome-motto">کتێب، چرای ڕێگایە.</p>
+          <a class="welcome-link" href="#library-content">دەست پێبکە <span aria-hidden="true">←</span></a>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-book"><span>خوێندنەوە</span><b>زانست<br>و ژیان</b><i>کتێبخانەی کوردی</i></div>
+          <span class="art-star star-one">✳</span><span class="art-star star-two">✦</span>
+        </div>
+        <div class="welcome-count"><strong id="book-count">٠</strong><span>کتێب بۆ دۆزینەوە</span></div>
+      </section>
+
+      <section class="reading-posts" aria-labelledby="reading-posts-title">
+        <div class="section-heading">
+          <div><span class="eyebrow">وشەیەک بۆ بیرکردنەوە</span><h2 id="reading-posts-title">لەگەڵ کتێبدا</h2></div>
+          <span class="result-count">چوار پۆستی ئەدەبی</span>
+        </div>
+        <div class="reading-post-grid">
+          <article class="reading-post">
+            <img src="assets/images/reading-posts/terracotta.svg" alt="پۆستی خوێندنەوە بە ڕەنگی تراکۆتا، لەگەڵ کتێب و بوتڵێکی بچووک" width="1080" height="1350" loading="lazy">
+            <div class="reading-post-caption"><span>١ — گۆشەیەکی گەرم</span><a href="assets/images/reading-posts/terracotta.svg" download>داگرتن <span aria-hidden="true">↓</span></a></div>
+          </article>
+          <article class="reading-post">
+            <img src="assets/images/reading-posts/midnight-navy.svg" alt="پۆستی خوێندنەوە بە ڕەنگی شەوی شینی قووڵ، لەگەڵ چرای خوێندن و بوتڵ" width="1080" height="1350" loading="lazy">
+            <div class="reading-post-caption"><span>٢ — ئارامیی شەو</span><a href="assets/images/reading-posts/midnight-navy.svg" download>داگرتن <span aria-hidden="true">↓</span></a></div>
+          </article>
+          <article class="reading-post">
+            <img src="assets/images/reading-posts/sage-olive.svg" alt="پۆستی خوێندنەوە بە ڕەنگی سەوزی زەیتوونی، لەگەڵ پەڕەی سروشتی و بوتڵ" width="1080" height="1350" loading="lazy">
+            <div class="reading-post-caption"><span>٣ — هێمنیی سروشت</span><a href="assets/images/reading-posts/sage-olive.svg" download>داگرتن <span aria-hidden="true">↓</span></a></div>
+          </article>
+          <article class="reading-post">
+            <img src="assets/images/reading-posts/soft-beige.svg" alt="پۆستی خوێندنەوە بە ڕەنگی بێژی گەرم، لەگەڵ کتێبی کراوە و بوتڵێکی بچووک" width="1080" height="1350" loading="lazy">
+            <div class="reading-post-caption"><span>٤ — ڕووناکیی وشەکان</span><a href="assets/images/reading-posts/soft-beige.svg" download>داگرتن <span aria-hidden="true">↓</span></a></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="library-section" id="library-content" aria-live="polite">
+        <div class="section-heading">
+          <div><span class="eyebrow" id="section-eyebrow">کتێبخانە</span><h2 id="section-title">کتێبەکان</h2></div>
+          <span class="result-count" id="result-count"></span>
+        </div>
+        <div class="kurdish-motion-banner" aria-label="بەخێربێن بۆ کتێبخانەی کوردی">
+          <div class="kurdish-motion-track" aria-hidden="true">
+            <span>بەخێربێن بۆ کتێبخانەی کوردی</span><span>خوێندنەوە ڕووناکیی بیرە</span><span>گەڕان بەنێو کتێبەکاندا</span>
+            <span>بەخێربێن بۆ کتێبخانەی کوردی</span><span>خوێندنەوە ڕووناکیی بیرە</span><span>گەڕان بەنێو کتێبەکاندا</span>
+          </div>
+        </div>
+        <div class="book-grid" id="book-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">⌕</span><h3>هیچ کتێبێک نەدۆزرایەوە</h3><p>وشەیەکی تر تاقی بکەرەوە یان بەشێکی تر هەڵبژێرە.</p>
+        </div>
+        <section class="contact-panel" id="contact-panel" hidden>
+          <div class="contact-intro">
+            <span class="eyebrow">لەگەڵمان بە پەیوەندییەوە بە</span>
+            <h2>پێکەوە کتێبخانەکە گەورەتر دەکەین</h2>
+            <p>پێشنیار، پرسیار یان کتێبێکت هەیە؟ پەیامێکمان بۆ بنێرە، بە خۆشحاڵی وەڵامت دەدەینەوە.</p>
+            <div class="social-links">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">فەیسبووک <span aria-hidden="true">↗</span></a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">ئینستاگرام <span aria-hidden="true">↗</span></a>
+              <a href="mailto:?subject=پەیوەندی%20لە%20کتێبخانەی%20کوردی">ئیمەیڵ <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <form class="contact-form" id="contact-form">
+            <label>ناوت<input name="name" autocomplete="name" required placeholder="ناوی تەواوت"></label>
+            <label>ئیمەیڵ<input name="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+            <label>پەیامەکەت<textarea name="message" rows="4" required placeholder="پەیامەکەت لێرە بنووسە..."></textarea></label>
+            <button class="primary-button" type="submit">ئامادەکردنی پەیام <span aria-hidden="true">←</span></button>
+            <p class="form-note" id="contact-note">پەیامەکە لە ئەپەی ئیمەیڵتدا ئامادە دەکرێت؛ ئیمەیڵی وەرگر زیاد بکە.</p>
+          </form>
+        </section>
+        <section class="developer-panel" id="developer-panel" hidden aria-labelledby="developer-section-title">
+          <div class="developer-profile-card">
+            <div class="developer-profile-heading">
+              <div class="developer-avatar" aria-hidden="true">
+                <img id="developer-photo" alt="" hidden>
+                <span id="developer-avatar-fallback">ی</span>
+                <i>✦</i>
+              </div>
+              <div class="developer-heading-copy">
+                <span class="eyebrow">دیجیتاڵ · خوێندنەوە · خزمەت</span>
+                <h2 id="developer-section-title">دەربارەی دیڤێلۆپەر و خاوەن پرۆژە</h2>
+                <h3 id="developer-name"></h3>
+                <p id="developer-role"></p>
+              </div>
+            </div>
+            <p class="developer-bio" id="developer-bio"></p>
+            <div class="developer-skills" id="developer-skills" aria-label="شارەزاییەکان"></div>
+            <div class="developer-links" id="developer-links"></div>
+            <p class="developer-email-address" id="developer-email-address"></p>
+          </div>
+          <div class="developer-contact-card">
+            <div class="developer-contact-heading">
+              <span class="eyebrow">پەیوەندیی ڕاستەوخۆ</span>
+              <h2>ناردنی نامەی ئیمەیڵ بۆ دیڤێلۆپەر</h2>
+              <p>پرس، پێشنیار یان بیرۆکەیەکت هەیە؟ پەیامەکەت بنێرە.</p>
+            </div>
+            <form class="developer-email-form" id="developer-email-form" action="https://formsubmit.co/erivanakber@gmail.com" method="POST">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_subject" value="پەیامی نوێ لە کتێبخانەی یەریڤانی دیجیتاڵی کوردی">
+              <label>ناوی نێردەر<input name="senderName" autocomplete="name" required maxlength="120" placeholder="ناوت"></label>
+              <label>ئیمەیڵی نێردەر<input name="_replyto" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
+              <label>بابەتی نامە<input name="subject" required maxlength="160" placeholder="بابەتی نامەکەت"></label>
+              <label>ناوەڕۆکی نامە<textarea name="message" rows="5" required maxlength="5000" placeholder="پەیامەکەت لێرە بنووسە..."></textarea></label>
+              <div class="developer-form-actions">
+                <button class="primary-button" type="submit">ناردنی ئیمەیڵ <span aria-hidden="true">↗</span></button>
+                <a class="secondary-button" id="developer-mailto" href="mailto:erivanakber@gmail.com?subject=نامە%20بۆ%20دیڤێلۆپەر">کردنەوەی ئەپەی ئیمەیڵ <span aria-hidden="true">↗</span></a>
+              </div>
+              <p class="form-note" id="developer-email-note">پەیامەکەت دەتوانیت لە ڕێی فۆڕمەکە یان ئەپەی ئیمەیڵەکەت بنێریت.</p>
+            </form>
+          </div>
+        </section>
+      </section>
+      <footer class="page-footer"><span>© کتێبخانەی دیجیتاڵی کوردی</span><span>بە خۆشەویستی بۆ خوێنەرانی کورد</span></footer>
+    </main>
+  </div>
+  <div class="drawer-scrim" id="drawer-scrim"></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <section class="admin-modal" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title" hidden>
+    <div class="modal-card">
+      <header class="modal-header">
+        <div><span class="eyebrow">بەڕێوەبردنی کتێبخانە</span><h2 id="admin-title">داشبۆردی ئەدمین</h2></div>
+        <button class="icon-button modal-close" id="admin-close" type="button" aria-label="داخستن">×</button>
+      </header>
+      <div class="admin-login" id="admin-login">
+        <p>بۆ چوونەژوورەوە وشەی نهێنی بنووسە.</p>
+        <form id="login-form"><label>وشەی نهێنی<input id="admin-password" type="password" autocomplete="current-password" required></label><button class="primary-button" type="submit">چوونەژوورەوە</button></form>
+        <p class="login-error" id="login-error" role="alert" hidden>وشەی نهێنی هەڵەیە.</p>
+      </div>
+      <div class="admin-dashboard" id="admin-dashboard" hidden>
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab active" data-tab="books" role="tab" aria-selected="true">کتێب و بەش</button>
+          <button type="button" class="admin-tab" data-tab="background" role="tab" aria-selected="false">پاشبنەما</button>
+          <button type="button" class="admin-tab" data-tab="developer" role="tab" aria-selected="false">دیڤێلۆپەر</button>
+          <button type="button" class="admin-tab" data-tab="publish" role="tab" aria-selected="false">پاشەکەوت و بڵاوکردنەوە</button>
+        </div>
+        <div class="admin-pane active" id="pane-books">
+          <div class="admin-columns">
+            <form class="admin-form" id="category-form">
+              <h3>زیادکردنی بەش</h3>
+              <label>ناوی بەش<input name="name" required maxlength="80" placeholder="ناوی بەش"></label>
+              <button class="secondary-button" type="submit">زیادکردنی بەش +</button>
+              <div class="manage-list" id="category-manage-list"></div>
+            </form>
+            <form class="admin-form" id="book-form">
+              <h3>زیادکردنی کتێب</h3>
+              <label>بەش<select name="categoryId" id="book-category" required></select></label>
+              <label>ناونیشانی کتێب<input name="title" required maxlength="120"></label>
+              <label>وێنەی بەرگ (URL یان ڕێڕەوی فایل)<input name="cover" required placeholder="assets/images/cover.jpg"></label>
+              <label>یان وێنە لە لاپتۆپ هەڵبژێرە<input name="coverFile" type="file" accept="image/*"></label>
+              <p class="form-note">وێنەی بەرگ پێش پاشەکەوتکردن بچووک دەکرێتەوە.</p>
+              <label>بەستەری Google Drive<input name="url" type="url" required placeholder="https://drive.google.com/..."></label>
+              <label>پوختە<textarea name="description" rows="3" required maxlength="300"></textarea></label>
+              <button class="secondary-button" type="submit">زیادکردنی کتێب +</button>
+              <div class="manage-list book-manage-list" id="book-manage-list"></div>
+            </form>
+          </div>
+        </div>
+        <div class="admin-pane" id="pane-background" hidden>
+          <form class="admin-form background-form" id="background-form">
+            <h3>ڕێکخستنی پاشبنەما</h3>
+            <label>بەستەری وێنە<input name="image" type="url" placeholder="https://example.com/wallpaper.jpg"></label>
+            <label>یان وێنەیەکی ناوخۆیی هەڵبژێرە<input name="file" type="file" accept="image/*"></label>
+            <div class="range-row"><label for="background-blur">تاری (blur)</label><output id="blur-output">٠px</output><input id="background-blur" name="blur" type="range" min="0" max="12" step="1"></div>
+            <div class="range-row"><label for="background-darkness">تاریکی ڕووپۆش</label><output id="darkness-output">٢٥٪</output><input id="background-darkness" name="darkness" type="range" min="0" max="70" step="1"></div>
+            <button class="secondary-button" type="submit">پاشەکەوتکردنی پاشبنەما</button>
+          </form>
+        </div>
+        <div class="admin-pane" id="pane-developer" hidden>
+          <form class="admin-form developer-admin-form" id="developer-form">
+            <h3>زانیاری دیڤێلۆپەر و خاوەن پرۆژە</h3>
+            <label>ناوی دیڤێلۆپەر<input name="name" required maxlength="120"></label>
+            <label>ڕۆڵ<input name="role" required maxlength="180"></label>
+            <label>ئیمەیڵی پەیوەندی<input name="email" type="email" maxlength="254" placeholder="name@example.com"></label>
+            <label>وێنەی پرۆفایل (بەستەر یان ڕێڕەوی فایل)<input name="photo" type="text" maxlength="500" placeholder="assets/images/developer.jpg یان https://..."></label>
+            <label>دەربارەی دیڤێلۆپەر<textarea name="bio" rows="4" required maxlength="800"></textarea></label>
+            <label>شارەزاییەکان (بە کۆما جیا بکەرەوە)<input name="skills" required maxlength="300" placeholder="Web Development, Software Engineering, UI/UX Design"></label>
+            <label>بەستەری تۆڕە کۆمەڵایەتییەکان (هەر دانەیەک لە هێڵێک: ناو | بەستەر)<textarea name="socialLinks" rows="4" placeholder="GitHub | https://github.com/username"></textarea></label>
+            <p class="form-note">ئیمەیڵەکەت بۆ فۆڕمی ناردنی نامە و لینکەکانی پرۆفایل بەکاردێت. گۆڕانکارییەکان لە فایلی data.js ـی Export ـداش هەڵدەگیرێن.</p>
+            <button class="secondary-button" type="submit">پاشەکەوتکردنی پرۆفایل</button>
+          </form>
+        </div>
+        <div class="admin-pane" id="pane-publish" hidden>
+          <form class="admin-form title-form" id="site-title-form">
+            <h3>ناوی کتێبخانە</h3>
+            <label>ناونیشانی وێبگە<input id="site-title-input" name="title" required maxlength="80"></label>
+            <button class="secondary-button" type="submit">پاشەکەوتکردنی ناونیشان</button>
+          </form>
+          <div class="publish-info"><span class="publish-icon" aria-hidden="true">↥</span><h3>گۆڕانکارییەکانت بڵاو بکەرەوە</h3><p>پاشەکەوتکردن گۆڕانکارییەکان لەم وێبگەڕەدا دەهێڵێتەوە. بۆ بڵاوکردنەوە بۆ هەمووان، فایلە نوێیەکە دابەزێنە و لە شوێنی <code>js/data.js</code> دایبنێ.</p></div>
+          <button class="primary-button export-button" id="export-data" type="button">داگرتنی فایلی data.js (Export)</button>
+          <button class="text-button" id="reset-data" type="button">گەڕاندنەوە بۆ داتای بنەڕەتی</button>
+        </div>
+        <p class="admin-footnote">تێبینی: وشەی نهێنی و پاشەکەوتکردنی ناوخۆیی تەنها پاراستنی ڕووکارییە؛ بۆ زانیاری هەستیار بەکاری مەهێنە.</p>
+      </div>
+    </div>
+  </section>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
