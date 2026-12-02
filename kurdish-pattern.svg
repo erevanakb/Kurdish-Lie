@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760">
+  <defs>
+    <pattern id="weave" width="116" height="116" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
+      <rect width="116" height="116" fill="#172522"/>
+      <path d="M58 6 76 24 58 42 40 24 58 6Zm0 68 18 18-18 18-18-18 18-18Z" fill="none" stroke="#b89b61" stroke-opacity=".22" stroke-width="1.5"/>
+      <path d="M6 58 24 40 42 58 24 76 6 58Zm68 0 18-18 18 18-18 18-18-18Z" fill="none" stroke="#d3bd8b" stroke-opacity=".15" stroke-width="1.5"/>
+      <path d="M40 40h36v36H40z" fill="none" stroke="#b89b61" stroke-opacity=".14"/>
+      <path d="M49 49h18v18H49z" fill="#b89b61" fill-opacity=".09"/>
+      <circle cx="58" cy="24" r="2" fill="#d3bd8b" fill-opacity=".4"/>
+      <circle cx="58" cy="92" r="2" fill="#d3bd8b" fill-opacity=".4"/>
+      <circle cx="24" cy="58" r="2" fill="#d3bd8b" fill-opacity=".4"/>
+      <circle cx="92" cy="58" r="2" fill="#d3bd8b" fill-opacity=".4"/>
+      <path d="M0 0h116v116H0z" fill="none" stroke="#e1d3ae" stroke-opacity=".04"/>
+    </pattern>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#55715b" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#14211e" stop-opacity=".1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="760" fill="url(#weave)"/>
+  <rect width="1000" height="760" fill="url(#glow)"/>
+</svg>
